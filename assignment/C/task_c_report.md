@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 python src/task_c_pipeline.py --dataset D:\BDD100K\subset_200_final --output results\task_c_run --k 20 --seed 16
 python src/finalize_evidence.py
 python src/validate_submission.py
-python src/review_html.py --selected results\task_c_run\selected_pending.csv --pairs results\task_c_run\pairs_pending.csv --dataset D:\BDD100K\subset_200_final --image-map assignment\C\evidence\drive_image_map.csv --output results\review_html\review.html
+python src/review_html.py --selected results\task_c_run\selected_pending.csv --pairs results\task_c_run\pairs_pending.csv --dataset D:\BDD100K\subset_200_final --image-map assignment\C\evidence\drive_image_map.csv --image-dir D:\BDD100K\subset_200_final\images\train --output results\review_html\review.html
 ```
 
 Môi trường đã chạy: Python 3.12, NumPy 2.5.5, pandas 3.1.1, Pillow 13.0.0 và scikit-learn 1.9.1.
@@ -37,7 +37,7 @@ Hai phương pháp dùng cùng candidate pool, cùng `K=20` và seed 16.
 
 Mẫu khó được xác định sau chọn khi `timeofday=night` hoặc `weather=rainy`. Cặp ảnh được review bằng contact sheet theo cùng quy tắc cho hai phương pháp. Bảng chi tiết nằm trong `evidence/selected.csv`, `evidence/pairs.csv` và `evidence/task_c_summary.csv`.
 
-`src/review_html.py` tạo một trang HTML local có ảnh selected và các cặp song song. Người review có thể đánh dấu mẫu khó, đánh dấu cặp gần trùng và tải xuống hai CSV review. Với `--image-map`, HTML dùng URL các ảnh đã upload lên Google Drive; nếu không có map thì tự động fallback về ảnh local. File HTML sinh ra không commit vào repo.
+`src/review_html.py` tạo một trang HTML local có ảnh selected và các cặp song song. Người review có thể đánh dấu mẫu khó, đánh dấu cặp gần trùng và tải xuống hai CSV review. `--image-map` lưu liên kết Drive; `--image-dir` ưu tiên bản sao local để tránh việc trình duyệt chặn ảnh Drive trong trang `file://`. Nếu không có map hoặc cache local thì script fallback về ảnh trong dataset. File HTML sinh ra không commit vào repo.
 
 Nguồn dữ liệu Drive hiện tại là thư mục gốc của nhóm: https://drive.google.com/drive/folders/1fWL5KU8B-8NVtsRFNFQp7Mc8bkVTXQx3?usp=sharing. Ảnh review nằm trong `subset_200_final/images/train` (thư mục Drive ID `1ipwdzSrWZkMw7M7iCDh3zP7rWSVzrWXo`). Đã kiểm tra cấu trúc mới và 200 ảnh trong `train`; toàn bộ 36 `sample_id` cần cho selected/pairs đều khớp manifest. Các URL Drive hiện chỉ hiển thị được với tài khoản có quyền truy cập thư mục.
 

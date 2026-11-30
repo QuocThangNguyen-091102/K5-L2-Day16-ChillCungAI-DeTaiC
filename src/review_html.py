@@ -53,6 +53,11 @@ def main() -> None:
         type=Path,
         help="Optional CSV with sample_id,image_url; mapped IDs use these URLs instead of local files.",
     )
+    parser.add_argument(
+        "--image-dir",
+        type=Path,
+        help="Optional local review cache directory; when present it takes priority over Drive URLs.",
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
@@ -63,6 +68,10 @@ def main() -> None:
     image_map = read_image_map(args.image_map)
 
     def image_url(sample_id: str) -> str:
+        if args.image_dir is not None:
+            cached = args.image_dir / f"{sample_id}.jpg"
+            if cached.exists():
+                return file_uri(cached)
         return image_map.get(sample_id, file_uri(image_root / f"{sample_id}.jpg"))
 
     selected_payload = []
