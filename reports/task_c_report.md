@@ -52,4 +52,10 @@ chia sẻ trước khi chuyển `submission.json` sang `completed`.
 
 ## Demo và đóng góp
 
-Điền thành viên, vai trò, link notebook và ảnh minh chứng tại đây.
+Nhóm thực hiện:
+
+- Nguyễn Quang Thức — trưởng nhóm, phụ trách notebook Colab, pipeline chọn dữ liệu và tổng hợp kết quả.
+- Nguyễn Hoài Nam — thành viên, hỗ trợ chuẩn bị dữ liệu và kiểm tra minh chứng.
+- Nguyễn Quốc Thắng — thành viên, hỗ trợ review ảnh/cặp ảnh và báo cáo.
+
+Notebook và minh chứng được lưu trong repo GitHub của nhóm.
