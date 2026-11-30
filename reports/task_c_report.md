@@ -32,10 +32,10 @@ Hai phương pháp dùng cùng candidate pool, cùng K và cùng seed.
 
 Kết quả chạy lại với 200 ảnh:
 
-| method | K | số scene | mẫu night/rainy | tỷ lệ tạm tính |
+| method | K | số scene | mẫu night/rainy đã xác minh | tỷ lệ |
 | --- | ---: | ---: | ---: | ---: |
-| baseline | 20 | 20 | 7 | 7/20 = 0.35 |
-| proposed | 20 | 18 | 3 | 3/20 = 0.15 |
+| baseline | 20 | 20 | 8 | 8/20 = 0.40 |
+| proposed | 20 | 18 | 6 | 6/20 = 0.30 |
 
 Hai phương pháp đều có 20 ảnh được chọn. `pairs.csv` có 20 cặp, gồm 10 cặp
 cho mỗi phương pháp. Nhóm đã kiểm tra bằng mắt đủ 20/20 cặp: không có cặp gần
@@ -47,7 +47,7 @@ quả thực nghiệm cần báo cáo trung thực.
 
 Embedding RGB/PCA là baseline đơn giản, có thể nhầm màu/ánh sáng với khác biệt
 cảnh. Đã kiểm tra 20 cặp và không phát hiện cặp gần trùng. Vẫn cần cập nhật
-`verified`, minh họa ít nhất 3 mẫu đúng/sai, đồng thời bổ sung `group_id` và xác minh quyền
+`verified` đã được cập nhật cho 40/40 ảnh; minh họa ít nhất 3 mẫu đúng/sai, đồng thời bổ sung `group_id` và xác minh quyền
 chia sẻ trước khi chuyển `submission.json` sang `completed`.
 
 ## Demo và đóng góp
