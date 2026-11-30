@@ -95,6 +95,16 @@ Trong trang HTML, chọn `TRUE` nếu hai ảnh gần trùng hoặc `FALSE` nế
 nhau, sau đó bấm **Tải pairs_reviewed.csv**. Sao chép file CSV đã tải về vào
 `day16/C/evidence/pairs.csv` trước khi nộp.
 
+Để xác minh cột `verified` cho 40 ảnh đã chọn, chạy:
+
+```powershell
+python src/review_selected.py --selected results\task_c_outputs\selected.csv --dataset D:\BDD100K\subset_200_final --output results\selected_review\review_selected.html --open
+```
+
+Chọn `Mẫu khó — night/rainy` hoặc `Không phải mẫu khó`, tải
+`selected_reviewed.csv`, rồi sao chép file đó vào
+`day16/C/evidence/selected.csv`.
+
 Colab: mở `notebooks/day16_active_learning_colab.ipynb`, chạy toàn bộ cell,
 sau đó kiểm tra `selected.csv` và `pairs.csv` bằng mắt. Không commit ảnh hoặc
 JSON lớn vào repo.
