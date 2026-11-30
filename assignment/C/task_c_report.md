@@ -39,7 +39,7 @@ Mẫu khó được xác định sau chọn khi `timeofday=night` hoặc `weathe
 
 `src/review_html.py` tạo một trang HTML local có ảnh selected và các cặp song song. Người review có thể đánh dấu mẫu khó, đánh dấu cặp gần trùng và tải xuống hai CSV review. Với `--image-map`, HTML dùng URL các ảnh đã upload lên Google Drive; nếu không có map thì tự động fallback về ảnh local. File HTML sinh ra không commit vào repo.
 
-Nguồn ảnh review hiện tại là thư mục Google Drive của nhóm: https://drive.google.com/drive/folders/1ipwdzSrWZkMw7M7iCDh3zP7rWSVzrWXo?usp=drive_link. Đã kiểm tra 200 ảnh trong thư mục và toàn bộ 36 `sample_id` cần cho selected/pairs đều khớp manifest. Các URL Drive hiện chỉ hiển thị được với tài khoản có quyền truy cập thư mục.
+Nguồn dữ liệu Drive hiện tại là thư mục gốc của nhóm: https://drive.google.com/drive/folders/1fWL5KU8B-8NVtsRFNFQp7Mc8bkVTXQx3?usp=sharing. Ảnh review nằm trong `subset_200_final/images/train` (thư mục Drive ID `1ipwdzSrWZkMw7M7iCDh3zP7rWSVzrWXo`). Đã kiểm tra cấu trúc mới và 200 ảnh trong `train`; toàn bộ 36 `sample_id` cần cho selected/pairs đều khớp manifest. Các URL Drive hiện chỉ hiển thị được với tài khoản có quyền truy cập thư mục.
 
 ## Phân tích lỗi và bước tiếp theo
 
