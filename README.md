@@ -105,6 +105,12 @@ Chọn `Mẫu khó — night/rainy` hoặc `Không phải mẫu khó`, tải
 `selected_reviewed.csv`, rồi sao chép file đó vào
 `day16/C/evidence/selected.csv`.
 
+Hoặc dùng một trang tổng hợp cho cả hai bước:
+
+```powershell
+python src/review_all.py --pairs results\task_c_outputs\pairs.csv --selected results\task_c_outputs\selected.csv --dataset D:\BDD100K\subset_200_final --output results\review_all\review_all.html --open
+```
+
 Colab: mở `notebooks/day16_active_learning_colab.ipynb`, chạy toàn bộ cell,
 sau đó kiểm tra `selected.csv` và `pairs.csv` bằng mắt. Không commit ảnh hoặc
 JSON lớn vào repo.
