@@ -1,3 +1,1 @@
-method,n_selected,n_scenes,hard_samples_verified,hard_rate_verified,pair_review_status
-baseline,20,20,8,0.40,completed_20_pairs_0_near_duplicate
-proposed,20,18,6,0.30,completed_20_pairs_0_near_duplicate
+method,n_selected,n_scenes,hard_samples_verified,hard_rate_verified,pairs_checked,near_duplicates,pair_review_status

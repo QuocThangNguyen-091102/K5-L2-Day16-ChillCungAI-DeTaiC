@@ -1,116 +1,51 @@
-# AI20K Day 16 — Đề C: Chọn dữ liệu đa dạng
+# AI20K Day 16 — Đề C
 
-> Đề C yêu cầu chọn một phần nhỏ của kho ảnh trong ngân sách gán nhãn giới hạn.
-> So sánh `baseline` ngẫu nhiên với `proposed` greedy diversity trên cùng
-> candidate pool, cùng ngân sách `K=20` và cùng quy tắc chia theo sequence.
+Repo này là workspace sạch để triển khai bài C theo đúng khung đề bài.
 
-## Phạm vi đã điều chỉnh
+## Mục tiêu
 
-- Phương pháp chính: chọn mẫu đa dạng từ embedding ảnh.
-- Đối chứng: chọn ngẫu nhiên với seed 16.
-- Nhóm mẫu khó để kiểm chứng sau khi chọn: ảnh `night` hoặc `rainy`.
-- Báo cáo: số nhóm cảnh, cặp gần trùng trên số cặp đã kiểm và tỷ lệ mẫu khó.
-- Không dùng metadata/nhãn candidate pool để xếp hạng; chỉ dùng chúng để đánh giá sau chọn.
-- Không bắt buộc train lại mô hình hoặc dùng GPU theo yêu cầu Day16.
+So sánh hai cách chọn cùng `K` ảnh từ cùng một candidate pool trong ngân sách gán nhãn giới hạn:
 
-Notebook chính phù hợp đề C: `notebooks/day16_active_learning_colab.ipynb`.
+- `baseline`: phương pháp đối chứng được chốt trong protocol.
+- `proposed`: phương pháp chọn đa dạng do nhóm đề xuất.
 
-Các tệp nộp bài theo schema của lớp nằm tại:
-`D:/Data/Migrated/AI-thuc-chien-o-D/day16/C`.
+Kết quả phải được kiểm chứng bằng bằng chứng độc lập: số scene, cặp gần trùng và tỷ lệ mẫu khó.
 
-## Mục tiêu nghiệm thu
-
-So sánh đúng hai chiến lược của đề C:
-
-1. `baseline`: random sampling, seed 16.
-2. `proposed`: greedy farthest-first diversity trên embedding RGB/PCA.
-
-Kết quả chính không dùng uncertainty và không huấn luyện lại YOLO. Notebook
-uncertainty/training cũ được lưu ở `notebooks/archive/` để tránh nhầm.
-
-## Cấu trúc dự kiến
+## Cấu trúc nộp bài
 
 ```text
-data/           # Không commit dữ liệu lớn hoặc dữ liệu không được phép chia sẻ
-notebooks/      # Notebook thử nghiệm
-src/            # Mã nguồn PoC
-results/        # Bảng, biểu đồ và ảnh minh họa
-reports/        # Báo cáo ngắn
+assignment/C/
+  README.md
+  submission.json
+  data_manifest.csv
+  evidence/
+    selected.csv
+    pairs.csv
+    task_c_summary.csv
+  task_c_report.md
+data/                 # dữ liệu local, không commit dữ liệu gốc
+notebooks/            # notebook thử nghiệm/chạy lại
+src/                  # mã nguồn tái lập
+results/              # output sinh ra, review trước khi dùng
+reports/              # báo cáo diễn giải
 ```
+
+## Quy tắc làm việc
+
+1. Không sửa bộ đề gốc trong thư mục workspace bên ngoài repo.
+2. Chốt protocol trước khi chạy; hai phương pháp phải dùng cùng pool và cùng `K`.
+3. Không dùng metadata/nhãn của candidate pool để xếp hạng nếu đang mô phỏng dữ liệu chưa gán nhãn.
+4. Chỉ ghi kết quả vào evidence sau khi đã review và có reference rõ ràng.
+5. Không đổi `submission.json` sang `completed` khi quyền dữ liệu hoặc minh chứng còn ở trạng thái `review`.
 
 ## Cài đặt
 
-```bash
-python -m venv .venv
-```
-
-Windows PowerShell:
-
 ```powershell
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
-## Quy tắc thử nghiệm
+## Trạng thái
 
-- Dùng cùng kho ảnh và cùng ngân sách cho mọi phương pháp.
-- Không dùng nhãn của kho ứng viên để xếp hạng nếu đang mô phỏng dữ liệu chưa gán nhãn.
-- Ghi lại seed, ID mẫu, tham số và phiên bản mô hình.
-- Đánh giá bằng nhãn thật hoặc kiểm tra thủ công độc lập.
-
-## Phạm vi thử nghiệm đã chốt
-
-- `K=20`, cùng candidate pool cho baseline và proposed.
-- Chia theo sequence: 70% candidate, 15% dev, 15% test.
-- `night`/`rainy` là nhóm mẫu khó để phân tích sau khi chọn, không phải tiêu chí
-  xếp hạng.
-- Cặp gần trùng và cờ `verified` phải được kiểm tra bằng mắt trước khi nộp.
-
-## Chuẩn bị dữ liệu local
-
-```powershell
-python src/prepare_manifest.py --dataset D:\BDD100K\subset_500_final
-python src/split_by_sequence.py
-```
-
-Các file manifest được tạo trong `data/manifests/`. Dữ liệu được chia theo
-`sequence_id` để các frame gần nhau không rơi vào cả candidate và test.
-
-## Chạy lại từ đầu
-
-Local:
-
-```powershell
-python -m pip install -r requirements.txt
-python src/task_c_select.py --dataset D:\BDD100K\subset_200_final --output results\task_c_outputs --k 20 --seed 16
-```
-
-Để kiểm tra trực quan 20 cặp trong `pairs.csv`, chạy:
-
-```powershell
-python src/review_pairs.py --pairs results\task_c_outputs\pairs.csv --dataset D:\BDD100K\subset_200_final --output results\pair_review\review_pairs.html --open
-```
-
-Trong trang HTML, chọn `TRUE` nếu hai ảnh gần trùng hoặc `FALSE` nếu khác
-nhau, sau đó bấm **Tải pairs_reviewed.csv**. Sao chép file CSV đã tải về vào
-`day16/C/evidence/pairs.csv` trước khi nộp.
-
-Để xác minh cột `verified` cho 40 ảnh đã chọn, chạy:
-
-```powershell
-python src/review_selected.py --selected results\task_c_outputs\selected.csv --dataset D:\BDD100K\subset_200_final --output results\selected_review\review_selected.html --open
-```
-
-Chọn `Mẫu khó — night/rainy` hoặc `Không phải mẫu khó`, tải
-`selected_reviewed.csv`, rồi sao chép file đó vào
-`day16/C/evidence/selected.csv`.
-
-Hoặc dùng một trang tổng hợp cho cả hai bước:
-
-```powershell
-python src/review_all.py --pairs results\task_c_outputs\pairs.csv --selected results\task_c_outputs\selected.csv --dataset D:\BDD100K\subset_200_final --output results\review_all\review_all.html --open
-```
-
-Colab: mở `notebooks/day16_active_learning_colab.ipynb`, chạy toàn bộ cell,
-sau đó kiểm tra `selected.csv` và `pairs.csv` bằng mắt. Không commit ảnh hoặc
-JSON lớn vào repo.
+Repo đã được dọn sạch output, báo cáo, notebook và mã của lần thử trước. Các file nộp hiện là khung rỗng theo `assignment/C/README.md`; protocol và pipeline mới sẽ được chốt trước khi chạy dữ liệu.
