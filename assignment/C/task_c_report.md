@@ -33,10 +33,10 @@ Hai phương pháp dùng cùng candidate pool, cùng `K=20` và seed 16.
 
 | method | ảnh chọn | số scene | mẫu khó | tỷ lệ | cặp đã review | gần trùng |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| baseline | 20 | 20 | 7/20 | 0.35 | 10/10 | 0/10 |
+| baseline | 20 | 20 | 6/20 | 0.30 | 10/10 | 0/10 |
 | proposed | 20 | 18 | 3/20 | 0.15 | 10/10 | 0/10 |
 
-Mẫu khó được xác định sau chọn khi `timeofday=night` hoặc `weather=rainy`. Cặp ảnh được review bằng contact sheet theo cùng quy tắc cho hai phương pháp. Bảng chi tiết nằm trong `evidence/selected.csv`, `evidence/pairs.csv` và `evidence/task_c_summary.csv`.
+Mẫu khó được review trực quan sau chọn theo tiêu chí đêm/mưa. Cặp ảnh được review bằng HTML theo cùng quy tắc cho hai phương pháp. Bảng chi tiết nằm trong `evidence/selected.csv`, `evidence/pairs.csv` và `evidence/task_c_summary.csv`.
 
 `src/review_html.py` tạo một trang HTML local có ảnh selected và các cặp song song. Chạy thêm `python src/review_server.py`, mở URL được in ra, rồi bấm `Submit review`; server sẽ backup evidence cũ, lưu bản submitted vào `results/review_html/submitted/`, cập nhật `assignment/C/evidence/` và chạy validator. `--image-map` lưu liên kết Drive; `--image-dir` ưu tiên bản sao local để tránh việc trình duyệt chặn ảnh Drive trong trang `file://`. Nếu không có map hoặc cache local thì script fallback về ảnh trong dataset. File HTML và ảnh cache sinh ra không commit vào repo.
 

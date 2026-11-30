@@ -1,3 +1,3 @@
 method,n_selected,n_scenes,hard_samples_verified,hard_rate_verified,pairs_checked,near_duplicates,pair_review_status
-baseline,20,20,7,7/20,10,0/10,completed_manual_contact_sheet_review
-proposed,20,18,3,3/20,10,0/10,completed_manual_contact_sheet_review
+baseline,20,20,6,6/20,10,0/10,completed_manual_html_review
+proposed,20,18,3,3/20,10,0/10,completed_manual_html_review
