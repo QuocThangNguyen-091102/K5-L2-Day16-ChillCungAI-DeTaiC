@@ -8,12 +8,14 @@ import json
 import shutil
 import subprocess
 import sys
+import threading
 from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SUBMIT_LOCK = threading.Lock()
 
 
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> None:
@@ -71,36 +73,37 @@ class ReviewHandler(SimpleHTTPRequestHandler):
             if not isinstance(selected, list) or not isinstance(pairs, list):
                 raise ValueError("selected and pairs must be arrays")
 
-            evidence = ROOT / "assignment" / "C" / "evidence"
-            output = ROOT / "results" / "review_html" / "submitted"
-            stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            backup = output / f"backup_{stamp}"
-            backup.mkdir(parents=True, exist_ok=True)
-            for name in ("selected.csv", "pairs.csv", "task_c_summary.csv"):
-                source = evidence / name
-                if source.exists():
-                    shutil.copy2(source, backup / name)
+            with SUBMIT_LOCK:
+                evidence = ROOT / "assignment" / "C" / "evidence"
+                output = ROOT / "results" / "review_html" / "submitted"
+                stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+                backup = output / f"backup_{stamp}"
+                backup.mkdir(parents=True, exist_ok=False)
+                for name in ("selected.csv", "pairs.csv", "task_c_summary.csv"):
+                    source = evidence / name
+                    if source.exists():
+                        shutil.copy2(source, backup / name)
 
-            selected_fields = ["method", "rank", "sample_id", "verified", "reference", "scene_id"]
-            pair_fields = ["method", "left_id", "right_id", "near_duplicate", "reference"]
-            selected_rows = [{field: str(row.get(field, "")) for field in selected_fields} for row in selected]
-            pair_rows = [{field: str(row.get(field, "")) for field in pair_fields} for row in pairs]
-            write_csv(output / "selected_reviewed.csv", selected_fields, selected_rows)
-            write_csv(output / "pairs_reviewed.csv", pair_fields, pair_rows)
-            write_csv(evidence / "selected.csv", selected_fields, selected_rows)
-            write_csv(evidence / "pairs.csv", pair_fields, pair_rows)
-            write_csv(evidence / "task_c_summary.csv", list(summarize(selected_rows, pair_rows)[0]), summarize(selected_rows, pair_rows))
+                selected_fields = ["method", "rank", "sample_id", "verified", "reference", "scene_id"]
+                pair_fields = ["method", "left_id", "right_id", "near_duplicate", "reference"]
+                selected_rows = [{field: str(row.get(field, "")) for field in selected_fields} for row in selected]
+                pair_rows = [{field: str(row.get(field, "")) for field in pair_fields} for row in pairs]
+                write_csv(output / "selected_reviewed.csv", selected_fields, selected_rows)
+                write_csv(output / "pairs_reviewed.csv", pair_fields, pair_rows)
+                write_csv(evidence / "selected.csv", selected_fields, selected_rows)
+                write_csv(evidence / "pairs.csv", pair_fields, pair_rows)
+                write_csv(evidence / "task_c_summary.csv", list(summarize(selected_rows, pair_rows)[0]), summarize(selected_rows, pair_rows))
 
-            validation = subprocess.run(
-                [sys.executable, "src/validate_submission.py"],
-                cwd=ROOT,
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            if validation.returncode != 0:
-                raise RuntimeError(validation.stderr.strip() or validation.stdout.strip())
-            self._json(200, {"ok": True, "message": "review saved", "backup": str(backup.relative_to(ROOT))})
+                validation = subprocess.run(
+                    [sys.executable, "src/validate_submission.py"],
+                    cwd=ROOT,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                if validation.returncode != 0:
+                    raise RuntimeError(validation.stderr.strip() or validation.stdout.strip())
+                self._json(200, {"ok": True, "message": "review saved", "backup": str(backup.relative_to(ROOT))})
         except Exception as exc:  # noqa: BLE001 - return a readable browser error
             self._json(400, {"ok": False, "error": str(exc)})
 
