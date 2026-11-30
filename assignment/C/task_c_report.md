@@ -21,6 +21,8 @@ python src/finalize_evidence.py
 python src/validate_submission.py
 ```
 
+Môi trường đã chạy: Python 3.12, NumPy 2.5.5, pandas 3.1.1, Pillow 13.0.0 và scikit-learn 1.9.1.
+
 Pipeline dùng embedding RGB + grayscale kích thước 32x32, PCA tối đa 32 chiều và khoảng cách Euclidean. Metadata chỉ được dùng sau khi chọn để áp dụng rule mẫu khó; không dùng để xếp hạng candidate.
 
 ## Đối chứng và kết quả
@@ -40,4 +42,18 @@ Greedy diversity trên pixel embedding có thể coi khác biệt ánh sáng/mà
 
 ## Demo và đóng góp
 
-Pipeline, protocol, evidence và validator được lưu trong repo. Demo gồm bước chạy lại selector, mở contact sheet để review các cặp, sau đó chạy validator trước khi nộp. Phân công thành viên sẽ được nhóm bổ sung trước khi gửi bài.
+Pipeline, protocol, evidence và validator được lưu trong repo. Demo gồm bước chạy lại selector, mở contact sheet để review các cặp, sau đó chạy validator trước khi nộp.
+
+### Nguyễn Quang Thức — Nhóm trưởng
+
+1. Xây dựng và chạy pipeline bài C: chia candidate pool, chạy baseline và diversity với cùng `K`.
+2. Chuẩn bị và kiểm tra dữ liệu: manifest, `scene_id`, candidate/dev/test split và quyền dữ liệu.
+
+### Nguyễn Quốc Thắng
+
+1. Tạo repo nhóm, cập nhật repo.
+2. Review ảnh được chọn và các cặp ảnh để xác định mẫu khó, cặp gần trùng.
+
+### Nguyễn Hoài Nam
+
+1. Phân tích kết quả, viết phần giới hạn/phân tích lỗi và chuẩn bị nội dung trình bày.
