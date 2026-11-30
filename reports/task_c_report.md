@@ -14,7 +14,8 @@ slide Day16; phương pháp được triển khai dưới dạng farthest-first 
 - Nguồn: BDD100K, subset 200 ảnh do nhóm chuẩn bị.
 - Chia theo `scene_id/sequence_id`: 70% candidate, 15% dev, 15% test.
 - Ảnh `night` hoặc `rainy` là nhóm mẫu khó để kiểm chứng sau khi chọn.
-- Điền quyền sử dụng và trạng thái chia sẻ trong `data_manifest.csv` trước khi nộp.
+- `data_manifest.csv` hiện có 37 dòng cho 37 ảnh duy nhất xuất hiện trong hai danh sách chọn; mỗi dòng giữ `group_id=scene_id` để truy vết.
+- Quyền sử dụng và chia sẻ vẫn để `review` vì nhóm chưa xác nhận điều khoản BDD100K.
 
 ## Cài đặt và chạy lại
 
@@ -46,9 +47,11 @@ quả thực nghiệm cần báo cáo trung thực.
 ## Phân tích lỗi và bước tiếp theo
 
 Embedding RGB/PCA là baseline đơn giản, có thể nhầm màu/ánh sáng với khác biệt
-cảnh. Đã kiểm tra 20 cặp và không phát hiện cặp gần trùng. Vẫn cần cập nhật
-`verified` đã được cập nhật cho 40/40 ảnh; minh họa ít nhất 3 mẫu đúng/sai, đồng thời bổ sung `group_id` và xác minh quyền
-chia sẻ trước khi chuyển `submission.json` sang `completed`.
+cảnh. Đã kiểm tra 20 cặp và không phát hiện cặp gần trùng; `verified` đã được
+cập nhật cho 40/40 ảnh. Kết quả proposed chưa vượt baseline về số scene hoặc
+tỷ lệ mẫu khó, nên không kết luận phương pháp tốt hơn. Giới hạn còn lại là
+quyền chia sẻ BDD100K cần được xác minh trước khi chuyển `submission.json` sang
+`completed`.
 
 ## Demo và đóng góp
 
