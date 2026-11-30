@@ -8,9 +8,9 @@ Phạm vi của bài là chọn 20 ảnh từ cùng một candidate pool khi ng�
 
 ## Dữ liệu và quyền sử dụng
 
-Nguồn thử nghiệm là subset 200 ảnh BDD100K local tại `D:\BDD100K\subset_200_final`. Việc chia được thực hiện theo `scene_id` với seed 16, không chia ngẫu nhiên từng frame: 141 ảnh candidate, 28 ảnh dev và 31 ảnh test. Hai phương pháp chỉ chọn từ 141 ảnh candidate.
+Nguồn thử nghiệm là subset 200 ảnh BDD100K local tại `D:\BDD100K\subset_200_final`, lấy theo nguồn tải chính thức [bdd-data.berkeley.edu](https://bdd-data.berkeley.edu/). Việc chia được thực hiện theo `scene_id` với seed 16, không chia ngẫu nhiên từng frame: 141 ảnh candidate, 28 ảnh dev và 31 ảnh test. Hai phương pháp chỉ chọn từ 141 ảnh candidate.
 
-Các ảnh dùng trong minh chứng đều được nối với `data_manifest.csv`. Trạng thái quyền sử dụng và chia sẻ hiện để `review`; repo không commit ảnh gốc và `submission.status` vẫn là `partial` cho đến khi nhóm xác minh điều khoản BDD100K.
+Nguồn chính thức của BDD100K ghi rõ data/labels được dùng, sao chép, chỉnh sửa và phân phối cho mục đích giáo dục, nghiên cứu và phi lợi nhuận; mục đích thương mại chỉ dành cho BDD/BAIR members và affiliates. Nhóm sử dụng dữ liệu cho bài lab giáo dục/phi lợi nhuận, không commit ảnh gốc vào repo và giữ license notice tại `BDD100K_LICENSE_NOTICE.md`. Vì vậy các dòng manifest dùng `rights_status=allowed`, `approved_use=educational/research/non-profit` và `share_allowed=yes` cho phần metadata/evidence được nộp. Đây không phải xác nhận quyền thương mại. `submission.status` vẫn là `partial` vì phần đóng góp thành viên chưa bổ sung.
 
 ## Cài đặt và chạy lại
 
