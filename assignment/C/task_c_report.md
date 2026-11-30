@@ -10,7 +10,7 @@ Phạm vi của bài là chọn 20 ảnh từ cùng một candidate pool khi ng�
 
 Nguồn thử nghiệm là subset 200 ảnh BDD100K local tại `D:\BDD100K\subset_200_final`, lấy theo nguồn tải chính thức [bdd-data.berkeley.edu](https://bdd-data.berkeley.edu/). Việc chia được thực hiện theo `scene_id` với seed 16, không chia ngẫu nhiên từng frame: 141 ảnh candidate, 28 ảnh dev và 31 ảnh test. Hai phương pháp chỉ chọn từ 141 ảnh candidate.
 
-Nguồn chính thức của BDD100K ghi rõ data/labels được dùng, sao chép, chỉnh sửa và phân phối cho mục đích giáo dục, nghiên cứu và phi lợi nhuận; mục đích thương mại chỉ dành cho BDD/BAIR members và affiliates. Nhóm sử dụng dữ liệu cho bài lab giáo dục/phi lợi nhuận, không commit ảnh gốc vào repo và giữ license notice tại `BDD100K_LICENSE_NOTICE.md`. Vì vậy các dòng manifest dùng `rights_status=allowed`, `approved_use=educational/research/non-profit` và `share_allowed=yes` cho phần metadata/evidence được nộp. Đây không phải xác nhận quyền thương mại. `submission.status` vẫn là `partial` vì phần đóng góp thành viên chưa bổ sung.
+Nguồn chính thức của BDD100K ghi rõ data/labels được dùng, sao chép, chỉnh sửa và phân phối cho mục đích giáo dục, nghiên cứu và phi lợi nhuận; mục đích thương mại chỉ dành cho BDD/BAIR members và affiliates. Nhóm sử dụng dữ liệu cho bài lab giáo dục/phi lợi nhuận, không commit ảnh gốc vào repo và giữ license notice tại `BDD100K_LICENSE_NOTICE.md`. Vì vậy các dòng manifest dùng `rights_status=allowed`, `approved_use=educational/research/non-profit` và `share_allowed=yes` cho phần metadata/evidence được nộp. Đây không phải xác nhận quyền thương mại.
 
 ## Cài đặt và chạy lại
 
@@ -19,6 +19,7 @@ python -m pip install -r requirements.txt
 python src/task_c_pipeline.py --dataset D:\BDD100K\subset_200_final --output results\task_c_run --k 20 --seed 16
 python src/finalize_evidence.py
 python src/validate_submission.py
+python src/review_html.py --selected results\task_c_run\selected_pending.csv --pairs results\task_c_run\pairs_pending.csv --dataset D:\BDD100K\subset_200_final --output results\task_c_run\review.html
 ```
 
 Môi trường đã chạy: Python 3.12, NumPy 2.5.5, pandas 3.1.1, Pillow 13.0.0 và scikit-learn 1.9.1.
@@ -35,6 +36,8 @@ Hai phương pháp dùng cùng candidate pool, cùng `K=20` và seed 16.
 | proposed | 20 | 18 | 3/20 | 0.15 | 10/10 | 0/10 |
 
 Mẫu khó được xác định sau chọn khi `timeofday=night` hoặc `weather=rainy`. Cặp ảnh được review bằng contact sheet theo cùng quy tắc cho hai phương pháp. Bảng chi tiết nằm trong `evidence/selected.csv`, `evidence/pairs.csv` và `evidence/task_c_summary.csv`.
+
+`src/review_html.py` tạo một trang HTML local có ảnh selected và các cặp song song. Người review có thể đánh dấu mẫu khó, đánh dấu cặp gần trùng và tải xuống hai CSV review; file HTML tham chiếu ảnh local nên không commit vào repo.
 
 ## Phân tích lỗi và bước tiếp theo
 

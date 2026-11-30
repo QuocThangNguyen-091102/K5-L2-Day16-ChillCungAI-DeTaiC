@@ -112,7 +112,9 @@ def main() -> None:
     submission_path = args.assignment / "submission.json"
     submission = json.loads(submission_path.read_text(encoding="utf-8"))
     submission["group_id"] = "2A202603116"
-    submission["status"] = "partial"
+    # Preserve the current status so rerunning this generator does not undo
+    # a later rights/contribution review.
+    submission["status"] = submission.get("status", "partial")
     submission["protocol"] = {
         "pool": "BDD100K-subset-200-v1",
         "evaluation_unit": "image",

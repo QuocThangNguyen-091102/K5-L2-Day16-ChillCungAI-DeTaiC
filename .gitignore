@@ -6,6 +6,7 @@ data/raw/
 data/processed/
 results/generated/
 results/task_c_run/
+results/review_html/
 *.pt
 *.pth
 *.onnx
