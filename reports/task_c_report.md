@@ -60,6 +60,14 @@ Ví dụ dùng khi demo: mẫu khó `006bb043-fe4bbaf6`, `009b0eb2-bbef939f`,
 `0024b742-83709bd4`, `012a9c41-69222e1b`. Ảnh tương ứng nằm trong
 `D:\BDD100K\subset_200_final\images\train`.
 
+### Ba ảnh khó minh họa
+
+![Ban đêm trong đường hầm](evidence/hard_examples/hard_01_night_tunnel.png)
+
+![Trời mưa và ảnh bị nhòe](evidence/hard_examples/hard_02_rain_blur.png)
+
+![Ban đêm trên đường phố](evidence/hard_examples/hard_03_night_street.png)
+
 ## Demo và đóng góp
 
 Nhóm thực hiện:
