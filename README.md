@@ -85,6 +85,16 @@ python -m pip install -r requirements.txt
 python src/task_c_select.py --dataset D:\BDD100K\subset_200_final --output results\task_c_outputs --k 20 --seed 16
 ```
 
+Để kiểm tra trực quan 20 cặp trong `pairs.csv`, chạy:
+
+```powershell
+python src/review_pairs.py --pairs results\task_c_outputs\pairs.csv --dataset D:\BDD100K\subset_200_final --output results\pair_review\review_pairs.html --open
+```
+
+Trong trang HTML, chọn `TRUE` nếu hai ảnh gần trùng hoặc `FALSE` nếu khác
+nhau, sau đó bấm **Tải pairs_reviewed.csv**. Sao chép file CSV đã tải về vào
+`day16/C/evidence/pairs.csv` trước khi nộp.
+
 Colab: mở `notebooks/day16_active_learning_colab.ipynb`, chạy toàn bộ cell,
 sau đó kiểm tra `selected.csv` và `pairs.csv` bằng mắt. Không commit ảnh hoặc
 JSON lớn vào repo.
