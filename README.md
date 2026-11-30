@@ -13,23 +13,20 @@
 - Không dùng metadata/nhãn candidate pool để xếp hạng; chỉ dùng chúng để đánh giá sau chọn.
 - Không bắt buộc train lại mô hình hoặc dùng GPU theo yêu cầu Day16.
 
-Notebook phù hợp đề C: `notebooks/day16_task_c_colab.ipynb`.
+Notebook chính phù hợp đề C: `notebooks/day16_active_learning_colab.ipynb`.
 
 Các tệp nộp bài theo schema của lớp nằm tại:
 `D:/Data/Migrated/AI-thuc-chien-o-D/day16/C`.
 
-PoC cho đề tài:
+## Mục tiêu nghiệm thu
 
-> Kết hợp độ không chắc chắn và độ đa dạng để chọn dữ liệu ngày ban đêm và trời mưa.
+So sánh đúng hai chiến lược của đề C:
 
-## Mục tiêu
+1. `baseline`: random sampling, seed 16.
+2. `proposed`: greedy farthest-first diversity trên embedding RGB/PCA.
 
-So sánh bốn chiến lược chọn dữ liệu cần gán nhãn:
-
-1. Random sampling
-2. Uncertainty sampling
-3. Diversity sampling
-4. Hybrid: uncertainty + diversity
+Kết quả chính không dùng uncertainty và không huấn luyện lại YOLO. Notebook
+uncertainty/training cũ được lưu ở `notebooks/archive/` để tránh nhầm.
 
 ## Cấu trúc dự kiến
 
@@ -63,10 +60,11 @@ python -m pip install -r requirements.txt
 
 ## Phạm vi thử nghiệm đã chốt
 
-- Mục tiêu chọn dữ liệu thuộc hai điều kiện khó: `night` và `rainy`.
-- Có thể báo cáo thêm nhóm kết hợp `night_or_rain`.
-- Ranking trong candidate pool phải dùng prediction/embedding, không dùng nhãn
-  thật; metadata/nhãn JSON chỉ dùng để đánh giá offline.
+- `K=20`, cùng candidate pool cho baseline và proposed.
+- Chia theo sequence: 70% candidate, 15% dev, 15% test.
+- `night`/`rainy` là nhóm mẫu khó để phân tích sau khi chọn, không phải tiêu chí
+  xếp hạng.
+- Cặp gần trùng và cờ `verified` phải được kiểm tra bằng mắt trước khi nộp.
 
 ## Chuẩn bị dữ liệu local
 
@@ -78,8 +76,15 @@ python src/split_by_sequence.py
 Các file manifest được tạo trong `data/manifests/`. Dữ liệu được chia theo
 `sequence_id` để các frame gần nhau không rơi vào cả candidate và test.
 
-## Phần chạy trên Colab
+## Chạy lại từ đầu
 
-Training/inference detector, tạo embedding, tính uncertainty/diversity và so
-sánh Random/Uncertainty/Diversity/Hybrid sẽ chạy trên Colab. Dataset có thể
-được mount từ Drive; không commit ảnh hoặc JSON lớn vào repo.
+Local:
+
+```powershell
+python -m pip install -r requirements.txt
+python src/task_c_select.py --dataset D:\BDD100K\subset_200_final --output results\task_c_outputs --k 20 --seed 16
+```
+
+Colab: mở `notebooks/day16_active_learning_colab.ipynb`, chạy toàn bộ cell,
+sau đó kiểm tra `selected.csv` và `pairs.csv` bằng mắt. Không commit ảnh hoặc
+JSON lớn vào repo.
