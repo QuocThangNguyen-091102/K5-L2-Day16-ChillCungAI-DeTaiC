@@ -1,4 +1,22 @@
-# AI20K Day 16 — Night/Rain Data Selection
+# AI20K Day 16 — Đề C: Chọn dữ liệu đa dạng
+
+> Đề C yêu cầu chọn một phần nhỏ của kho ảnh trong ngân sách gán nhãn giới hạn.
+> So sánh `baseline` ngẫu nhiên với `proposed` greedy diversity trên cùng
+> candidate pool, cùng ngân sách `K=20` và cùng quy tắc chia theo sequence.
+
+## Phạm vi đã điều chỉnh
+
+- Phương pháp chính: chọn mẫu đa dạng từ embedding ảnh.
+- Đối chứng: chọn ngẫu nhiên với seed 16.
+- Nhóm mẫu khó để kiểm chứng sau khi chọn: ảnh `night` hoặc `rainy`.
+- Báo cáo: số nhóm cảnh, cặp gần trùng trên số cặp đã kiểm và tỷ lệ mẫu khó.
+- Không dùng metadata/nhãn candidate pool để xếp hạng; chỉ dùng chúng để đánh giá sau chọn.
+- Không bắt buộc train lại mô hình hoặc dùng GPU theo yêu cầu Day16.
+
+Notebook phù hợp đề C: `notebooks/day16_task_c_colab.ipynb`.
+
+Các tệp nộp bài theo schema của lớp nằm tại:
+`D:/Data/Migrated/AI-thuc-chien-o-D/day16/C`.
 
 PoC cho đề tài:
 
