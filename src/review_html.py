@@ -11,6 +11,7 @@ import argparse
 import csv
 import html
 import json
+import re
 from pathlib import Path
 
 
@@ -27,7 +28,19 @@ def read_image_map(path: Path | None) -> dict[str, str]:
     if path is None:
         return {}
     rows = read_csv(path)
-    return {row["sample_id"]: row["image_url"] for row in rows if row.get("sample_id") and row.get("image_url")}
+    result = {}
+    for row in rows:
+        sample_id = row.get("sample_id")
+        image_url = row.get("image_url")
+        if not sample_id or not image_url:
+            continue
+        match = re.search(r"/file/d/([^/]+)", image_url)
+        result[sample_id] = (
+            f"https://drive.google.com/uc?export=view&id={match.group(1)}"
+            if match
+            else image_url
+        )
+    return result
 
 
 def main() -> None:
