@@ -66,12 +66,16 @@ def main() -> None:
     by_id = {row["sample_id"]: row for row in selected}
     image_root = args.dataset / "images" / "train"
     image_map = read_image_map(args.image_map)
+    output = args.output
 
     def image_url(sample_id: str) -> str:
         if args.image_dir is not None:
             cached = args.image_dir / f"{sample_id}.jpg"
             if cached.exists():
-                return file_uri(cached)
+                try:
+                    return cached.resolve().relative_to(output.parent.resolve()).as_posix()
+                except ValueError:
+                    return file_uri(cached)
         return image_map.get(sample_id, file_uri(image_root / f"{sample_id}.jpg"))
 
     selected_payload = []
@@ -90,7 +94,6 @@ def main() -> None:
         pair_payload.append(item)
 
     payload = json.dumps({"selected": selected_payload, "pairs": pair_payload}, ensure_ascii=False)
-    output = args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     document = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Day 16 Task C review</title>
