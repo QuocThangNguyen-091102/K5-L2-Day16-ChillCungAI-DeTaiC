@@ -5,6 +5,7 @@ __pycache__/
 data/raw/
 data/processed/
 results/generated/
+results/task_c_run/
 *.pt
 *.pth
 *.onnx

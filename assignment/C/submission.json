@@ -1,17 +1,23 @@
 {
   "schema": "day16-codex-v1",
-  "group_id": "",
+  "group_id": "2A202603116",
   "track": "C",
   "status": "partial",
   "protocol": {
-    "pool": "",
+    "pool": "BDD100K-subset-200-v1",
     "evaluation_unit": "image",
-    "baseline": {"name": "", "seed": null},
-    "proposed": {"name": "", "seed": null},
-    "split_rule": "",
-    "verification_rule": "",
-    "k": null,
-    "pair_review_rule": "",
-    "hard_sample_rule": ""
+    "baseline": {
+      "name": "Random sampling",
+      "seed": 16
+    },
+    "proposed": {
+      "name": "Greedy farthest-first diversity on RGB/grayscale PCA embedding",
+      "seed": 16
+    },
+    "split_rule": "Shuffle unique scene_id with seed 16; 70% candidate, 15% dev, 15% test.",
+    "verification_rule": "Review selected images visually; apply night/rainy hard-sample rule only after selection.",
+    "k": 20,
+    "pair_review_rule": "Review 10 adjacent-rank pairs per method using the same contact-sheet procedure.",
+    "hard_sample_rule": "timeofday=night OR weather=rainy, evaluated only after selection."
   }
 }
