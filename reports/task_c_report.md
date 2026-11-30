@@ -28,15 +28,27 @@ Hoặc chạy `notebooks/day16_active_learning_colab.ipynb` trên Colab.
 ## Đối chứng và kết quả
 
 Đối chứng là `baseline` random; phương pháp đề xuất là `proposed` diversity.
-Hai phương pháp dùng cùng candidate pool, cùng K và cùng seed. Điền kết quả
-thật từ `task_c_summary.csv` sau khi kiểm tra bằng mắt `selected.csv` và
-`pairs.csv`.
+Hai phương pháp dùng cùng candidate pool, cùng K và cùng seed.
+
+Kết quả chạy lại với 200 ảnh:
+
+| method | K | số scene | mẫu night/rainy | tỷ lệ tạm tính |
+| --- | ---: | ---: | ---: | ---: |
+| baseline | 20 | 20 | 7 | 7/20 = 0.35 |
+| proposed | 20 | 18 | 3 | 3/20 = 0.15 |
+
+Hai phương pháp đều có 20 ảnh được chọn. `pairs.csv` có 20 cặp, gồm 10 cặp
+cho mỗi phương pháp; trạng thái hiện tại là `pending_manual_review`, vì chưa
+được phép tự kết luận ảnh gần trùng chỉ từ embedding. Kết quả này chưa chứng
+minh proposed tốt hơn baseline về số scene hoặc tỷ lệ night/rainy; đây là kết
+quả thực nghiệm cần báo cáo trung thực.
 
 ## Phân tích lỗi và bước tiếp theo
 
 Embedding RGB/PCA là baseline đơn giản, có thể nhầm màu/ánh sáng với khác biệt
-cảnh. Cần kiểm tra thủ công các cặp gần trùng và minh họa ít nhất 3 mẫu đúng/
-sai trước khi chuyển `submission.json` sang `completed`.
+cảnh. Cần kiểm tra thủ công 20 cặp, cập nhật `near_duplicate` và `verified`,
+minh họa ít nhất 3 mẫu đúng/sai, đồng thời bổ sung `group_id` và xác minh quyền
+chia sẻ trước khi chuyển `submission.json` sang `completed`.
 
 ## Demo và đóng góp
 
