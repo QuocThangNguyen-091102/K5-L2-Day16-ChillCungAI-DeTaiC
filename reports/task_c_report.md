@@ -8,6 +8,8 @@ Giả thuyết: chọn greedy diversity từ embedding sẽ bao phủ nhiều c�
 
 Tài liệu kỹ thuật đã tham khảo: phần Active Learning và kiểm tra độ phủ trong
 slide Day16; phương pháp được triển khai dưới dạng farthest-first selection.
+Nguồn dữ liệu: [BDD100K](https://www.bdd100k.com/). Đây là nguồn tham khảo
+chính thức để nhóm tiếp tục xác minh điều khoản sử dụng.
 
 ## Dữ liệu và quyền sử dụng
 
@@ -52,6 +54,11 @@ cập nhật cho 40/40 ảnh. Kết quả proposed chưa vượt baseline về s
 tỷ lệ mẫu khó, nên không kết luận phương pháp tốt hơn. Giới hạn còn lại là
 quyền chia sẻ BDD100K cần được xác minh trước khi chuyển `submission.json` sang
 `completed`.
+
+Ví dụ dùng khi demo: mẫu khó `006bb043-fe4bbaf6`, `009b0eb2-bbef939f`,
+`00ca8821-17667a58`; mẫu không khó `009aecce-ab411438`,
+`0024b742-83709bd4`, `012a9c41-69222e1b`. Ảnh tương ứng nằm trong
+`D:\BDD100K\subset_200_final\images\train`.
 
 ## Demo và đóng góp
 
