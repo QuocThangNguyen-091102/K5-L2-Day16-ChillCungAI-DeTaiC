@@ -62,7 +62,7 @@ def main() -> None:
   <figure><img src='{right_src}'><figcaption>Right: {html.escape(row['right_id'])}</figcaption></figure>
 </div>
 {missing_text}
-<div class='buttons'><button class='yes' onclick='setValue({index}, true)'>Gần trùng: TRUE</button><button class='no' onclick='setValue({index}, false)'>Gần trùng: FALSE</button><span id='status-{index}'>Chưa đánh dấu</span></div>
+<div class='buttons'><button class='yes' onclick='setValue({index}, true)'>Gần trùng</button><button class='no' onclick='setValue({index}, false)'>Không gần trùng</button><span id='status-{index}'>Chưa đánh dấu</span></div>
 </article>"""
         )
 
@@ -78,12 +78,12 @@ body{{font-family:Arial,sans-serif;background:#f5f6f8;margin:24px;color:#202124}
 .pair{{display:grid;grid-template-columns:1fr 1fr;gap:12px}} figure{{margin:0}} img{{width:100%;max-height:360px;object-fit:contain;background:#111;border-radius:8px}} figcaption{{font-size:13px;margin-top:5px;word-break:break-all}}
 button{{padding:9px 12px;margin:8px 8px 0 0;border:0;border-radius:7px;cursor:pointer}} .yes{{background:#ffd6d6}} .no{{background:#d9f5dc}} .selected{{outline:3px solid #2563eb}} .missing{{color:#b00020}} #count{{font-weight:bold}}
 </style>
-<body><h1>Day16 Đề C — Kiểm tra cặp gần trùng</h1><p>Chọn TRUE nếu hai ảnh gần như cùng khung cảnh/góc nhìn. Chọn FALSE nếu khác cảnh hoặc khác góc nhìn.</p>
+<body><h1>Day16 Đề C — Kiểm tra cặp gần trùng</h1><p>Chọn <b>Gần trùng</b> nếu hai ảnh gần như cùng khung cảnh/góc nhìn. Chọn <b>Không gần trùng</b> nếu khác cảnh hoặc khác góc nhìn.</p>
 <div class='toolbar'><span id='count'>0/{len(rows)} đã đánh dấu</span><button onclick='downloadCsv()'>Tải pairs_reviewed.csv</button></div>
 {''.join(cards)}
 <script>
 const rows = {payload}; const decisions = Array(rows.length).fill(null);
-function setValue(i, value) {{ decisions[i]=value; document.getElementById('status-'+i).textContent=value?'TRUE — gần trùng':'FALSE — không gần trùng'; document.querySelectorAll(`[data-index="${{i}}"] button`).forEach(b=>b.classList.remove('selected')); event.target.classList.add('selected'); document.getElementById('count').textContent=decisions.filter(x=>x!==null).length+'/'+rows.length+' đã đánh dấu'; }}
+function setValue(i, value) {{ decisions[i]=value; document.getElementById('status-'+i).textContent=value?'Gần trùng':'Không gần trùng'; document.querySelectorAll(`[data-index="${{i}}"] button`).forEach(b=>b.classList.remove('selected')); event.target.classList.add('selected'); document.getElementById('count').textContent=decisions.filter(x=>x!==null).length+'/'+rows.length+' đã đánh dấu'; }}
 function downloadCsv() {{ if(decisions.some(x=>x===null)){{ alert('Hãy đánh dấu đủ '+rows.length+' cặp trước khi tải CSV.'); return; }} let out='method,left_id,right_id,near_duplicate,reference\\n'; rows.forEach((r,i)=>out += [r.method,r.left_id,r.right_id,decisions[i], 'manual_visual_check'].join(',')+'\\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([out],{{type:'text/csv;charset=utf-8'}})); a.download='pairs_reviewed.csv'; a.click(); }}
 </script></body></html>"""
     output.write_text(document, encoding="utf-8")
