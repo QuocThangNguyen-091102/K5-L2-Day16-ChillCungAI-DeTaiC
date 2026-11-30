@@ -1,8 +1,8 @@
-# AI20K Day 16 — Uncertainty + Diversity Sampling
+# AI20K Day 16 — Night/Rain Data Selection
 
 PoC cho đề tài:
 
-> Kết hợp độ không chắc chắn và độ đa dạng trong việc chọn dữ liệu cho phát hiện vật thể thuộc ca hiếm trong huấn luyện AI xe tự hành.
+> Kết hợp độ không chắc chắn và độ đa dạng để chọn dữ liệu ngày ban đêm và trời mưa.
 
 ## Mục tiêu
 
@@ -45,11 +45,10 @@ python -m pip install -r requirements.txt
 
 ## Phạm vi thử nghiệm đã chốt
 
-- Ca A: `motor`/`rider` trong vùng trung tâm phía trước — đây là proxy tĩnh cho
-  tình huống xe máy cắt ngang; ảnh tĩnh không chứng minh được chuyển động.
-- Ca B: `night` hoặc `rainy`, lấy từ metadata BDD100K.
+- Mục tiêu chọn dữ liệu thuộc hai điều kiện khó: `night` và `rainy`.
+- Có thể báo cáo thêm nhóm kết hợp `night_or_rain`.
 - Ranking trong candidate pool phải dùng prediction/embedding, không dùng nhãn
-  thật; nhãn JSON chỉ dùng để đánh giá offline.
+  thật; metadata/nhãn JSON chỉ dùng để đánh giá offline.
 
 ## Chuẩn bị dữ liệu local
 
