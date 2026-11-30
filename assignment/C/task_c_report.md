@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 python src/task_c_pipeline.py --dataset D:\BDD100K\subset_200_final --output results\task_c_run --k 20 --seed 16
 python src/finalize_evidence.py
 python src/validate_submission.py
-python src/review_html.py --selected results\task_c_run\selected_pending.csv --pairs results\task_c_run\pairs_pending.csv --dataset D:\BDD100K\subset_200_final --output results\task_c_run\review.html
+python src/review_html.py --selected results\task_c_run\selected_pending.csv --pairs results\task_c_run\pairs_pending.csv --dataset D:\BDD100K\subset_200_final --image-map assignment\C\evidence\drive_image_map.csv --output results\review_html\review.html
 ```
 
 Môi trường đã chạy: Python 3.12, NumPy 2.5.5, pandas 3.1.1, Pillow 13.0.0 và scikit-learn 1.9.1.
@@ -37,7 +37,9 @@ Hai phương pháp dùng cùng candidate pool, cùng `K=20` và seed 16.
 
 Mẫu khó được xác định sau chọn khi `timeofday=night` hoặc `weather=rainy`. Cặp ảnh được review bằng contact sheet theo cùng quy tắc cho hai phương pháp. Bảng chi tiết nằm trong `evidence/selected.csv`, `evidence/pairs.csv` và `evidence/task_c_summary.csv`.
 
-`src/review_html.py` tạo một trang HTML local có ảnh selected và các cặp song song. Người review có thể đánh dấu mẫu khó, đánh dấu cặp gần trùng và tải xuống hai CSV review; file HTML tham chiếu ảnh local nên không commit vào repo.
+`src/review_html.py` tạo một trang HTML local có ảnh selected và các cặp song song. Người review có thể đánh dấu mẫu khó, đánh dấu cặp gần trùng và tải xuống hai CSV review. Với `--image-map`, HTML dùng URL các ảnh đã upload lên Google Drive; nếu không có map thì tự động fallback về ảnh local. File HTML sinh ra không commit vào repo.
+
+Nguồn ảnh review hiện tại là thư mục Google Drive của nhóm: https://drive.google.com/drive/folders/1ipwdzSrWZkMw7M7iCDh3zP7rWSVzrWXo?usp=drive_link. Đã kiểm tra 200 ảnh trong thư mục và toàn bộ 36 `sample_id` cần cho selected/pairs đều khớp manifest. Các URL Drive hiện chỉ hiển thị được với tài khoản có quyền truy cập thư mục.
 
 ## Phân tích lỗi và bước tiếp theo
 

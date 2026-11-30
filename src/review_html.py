@@ -1,7 +1,8 @@
 """Create a local HTML reviewer for selected images and image pairs.
 
 The generated HTML is a local review artifact and is intentionally ignored by
-Git because it references the local BDD100K image directory.
+Git. Images can come from the local BDD100K directory or from a CSV map of
+Drive file URLs.
 """
 
 from __future__ import annotations
@@ -22,11 +23,23 @@ def file_uri(path: Path) -> str:
     return path.resolve().as_uri()
 
 
+def read_image_map(path: Path | None) -> dict[str, str]:
+    if path is None:
+        return {}
+    rows = read_csv(path)
+    return {row["sample_id"]: row["image_url"] for row in rows if row.get("sample_id") and row.get("image_url")}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--selected", type=Path, required=True)
     parser.add_argument("--pairs", type=Path, required=True)
     parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument(
+        "--image-map",
+        type=Path,
+        help="Optional CSV with sample_id,image_url; mapped IDs use these URLs instead of local files.",
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
@@ -34,18 +47,22 @@ def main() -> None:
     pairs = read_csv(args.pairs)
     by_id = {row["sample_id"]: row for row in selected}
     image_root = args.dataset / "images" / "train"
+    image_map = read_image_map(args.image_map)
+
+    def image_url(sample_id: str) -> str:
+        return image_map.get(sample_id, file_uri(image_root / f"{sample_id}.jpg"))
 
     selected_payload = []
     for row in selected:
         item = dict(row)
-        item["image"] = file_uri(image_root / f"{row['sample_id']}.jpg")
+        item["image"] = image_url(row["sample_id"])
         selected_payload.append(item)
 
     pair_payload = []
     for row in pairs:
         item = dict(row)
-        item["left_image"] = file_uri(image_root / f"{row['left_id']}.jpg")
-        item["right_image"] = file_uri(image_root / f"{row['right_id']}.jpg")
+        item["left_image"] = image_url(row["left_id"])
+        item["right_image"] = image_url(row["right_id"])
         item["left_label"] = f"{row['left_id']} ({by_id.get(row['left_id'], {}).get('method', '?')})"
         item["right_label"] = f"{row['right_id']} ({by_id.get(row['right_id'], {}).get('method', '?')})"
         pair_payload.append(item)
@@ -58,7 +75,7 @@ def main() -> None:
 <style>
 body{font:15px system-ui;margin:24px;color:#17202a}h1{margin-bottom:4px}.note{color:#53606d}.grid{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:12px}.card{border:1px solid #ccd3da;border-radius:8px;padding:8px}.card img{width:100%;height:130px;object-fit:cover;background:#eee}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:1px solid #ccd3da;border-radius:8px;padding:10px;margin:12px 0}.pair img{width:100%;height:220px;object-fit:contain;background:#111}.controls{margin:8px 0}.method{color:#0b5cad;font-weight:700}button{padding:8px 12px;margin:4px 4px 12px 0;cursor:pointer}label{margin-right:12px}
 </style></head><body>
-<h1>Day 16 — Đề C visual review</h1><p class="note">Review selected hard-sample labels and near-duplicate pairs. This file references local dataset images and should not be committed.</p>
+<h1>Day 16 — Đề C visual review</h1><p class="note">Review selected hard-sample labels and near-duplicate pairs. Images may be local files or Drive links; keep this generated HTML out of Git.</p>
 <button onclick="downloadSelected()">Download selected_reviewed.csv</button><button onclick="downloadPairs()">Download pairs_reviewed.csv</button>
 <h2>Selected images</h2><div id="selected" class="grid"></div><h2>Pairs</h2><div id="pairs"></div>
 <script>
