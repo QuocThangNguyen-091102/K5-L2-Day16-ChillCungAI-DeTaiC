@@ -43,6 +43,26 @@ python -m pip install -r requirements.txt
 - Ghi lại seed, ID mẫu, tham số và phiên bản mô hình.
 - Đánh giá bằng nhãn thật hoặc kiểm tra thủ công độc lập.
 
-## Trạng thái
+## Phạm vi thử nghiệm đã chốt
 
-Repo khởi tạo cho Lab Day 16. Phần tiếp theo là chốt ca hiếm, dữ liệu, detector và metric.
+- Ca A: `motor`/`rider` trong vùng trung tâm phía trước — đây là proxy tĩnh cho
+  tình huống xe máy cắt ngang; ảnh tĩnh không chứng minh được chuyển động.
+- Ca B: `night` hoặc `rainy`, lấy từ metadata BDD100K.
+- Ranking trong candidate pool phải dùng prediction/embedding, không dùng nhãn
+  thật; nhãn JSON chỉ dùng để đánh giá offline.
+
+## Chuẩn bị dữ liệu local
+
+```powershell
+python src/prepare_manifest.py --dataset D:\BDD100K\subset_500_final
+python src/split_by_sequence.py
+```
+
+Các file manifest được tạo trong `data/manifests/`. Dữ liệu được chia theo
+`sequence_id` để các frame gần nhau không rơi vào cả candidate và test.
+
+## Phần chạy trên Colab
+
+Training/inference detector, tạo embedding, tính uncertainty/diversity và so
+sánh Random/Uncertainty/Diversity/Hybrid sẽ chạy trên Colab. Dataset có thể
+được mount từ Drive; không commit ảnh hoặc JSON lớn vào repo.
